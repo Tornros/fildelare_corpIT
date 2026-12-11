@@ -96,7 +96,7 @@ Slutligen uppdateras ```~/.ssh/config``` i hostdatorn för att spegla de nya anv
 
 För att installera och mounta NFS-servern följde jag stegen presenterade i 09_NFS samt mina anteckningar från lektionstillfället. Här hade jag eventuellt kunnat göra hela installationen på client_1 och sedan klona VM:en för att slippa göra installationen igen på client_2, men i "verkliga livet" hade detta inte funkat då personalen redan har sin dator.
 
-###**SERVER**
+###Server
 NFS-utils installeras och aktiveras på linuxlab_nfs_server:
 ```
 sudo dnf install -y nfs-utils
@@ -129,7 +129,7 @@ sudo firewall-cmd --permanent --add-service=nfs
 sudo firewall-cmd --reload
 ```
 
-###**CLIENT**
+###Klient
 Vi har två klienter, efter att ```nfs-utils``` har installerades görs följande steg på respektive VM:
 ```
 sudo mkdir -p /mnt/nfs/share
@@ -141,7 +141,7 @@ För att göra våra ändringar permanenta lägger vi till vår NFS-servers IP-a
 192.168.1.167:/srv/nfs/share  /mnt/nfs/share  nfs  defaults,_netdev  0  0
 ```
 
-###**Group sharing**
+###Group sharing
 Vi vill undvika att ge alla filer 777-access, istället använder vi oss av en gemensam grupp. Våra användare läggs till i gruppen och får rätt att skriva filer. Personer som ej är med i gruppen får bara läsa. På både servern och respektive klient körs följande kommandon:
 ```
 sudo groupadd -g 2000 nfsusers
