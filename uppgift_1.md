@@ -1,7 +1,7 @@
 # Uppgift 1
 
 ## 1. Klona VM
-För att slippa installera 3 VM:ar från grunden valde jag att klona min tidigare existerande VM och justera denna baserat på denna uppgifts krav. Kloningen gjordes med verktyget VBoxManage, här med alias “vbox”.
+För att slippa installera 3 VM:ar från grunden valde jag att klona min tidigare existerande VM och justera denna baserat på denna uppgifts krav. Kloningen gjordes med verktyget *VBoxManage*, här med alias “vbox”.
 
 ```
 vbox clonevm DBA26-Linux-demo --name <linuxlab_nfs_server/ linuxlab_client_x> --register
@@ -14,7 +14,7 @@ vbox modifyvm <vm-name> --memory 1024 --cpus 1 --vram 16
 ```
 
 ## 2. SSH-setup
-Jag vill kunna SSH:a in i mina VM:ar för att arbeta med labben. Efter att ha kollat respektive VM:s IP-adress, genom att köra ´´´ip a´´´ i GUI-terminalen, upptäcker jag att varje VM har samma IP-adress. För att komma runt detta, I Oracle VirtualBox Manager: Settings → Exptert → Network → Update MAC Address.
+Jag vill kunna SSH:a in i mina VM:ar för att arbeta med labben. Efter att ha kollat respektive VM:s IP-adress, genom att köra ```ip``` a i GUI-terminalen, upptäcker jag att varje VM har samma IP-adress. För att komma runt detta, I Oracle VirtualBox Manager: Settings → Exptert → Network → Update MAC Address.
 
 VM:ens nya MAC-adress genererar också en ny IP-adress, då routern uppfattar den nya MAC-adressen som en ny enhet, och därför tilldelar denna en ny IP-adress.
 
