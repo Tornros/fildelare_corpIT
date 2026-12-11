@@ -1,0 +1,9 @@
+#vagrant
+.vagrant/
+
+#vim
+*.swp
+*.swo
+
+#misc
+.env
