@@ -1,5 +1,5 @@
 ---
-- name: configure ngs server
+- name: configure nfs server
   hosts: nfs_server
   become: true
   tasks:
@@ -8,7 +8,7 @@
         name:
           - nfs-utils
           - acl #access controll utils
-        state: present # present = current machine
+        state: present # present = paketet ska vara installerat
 
     - name: create nfs shared group
       ansible.builtin.group:
@@ -50,7 +50,7 @@
     - name: configure /etc/exports
       ansible.builtin.lineinfile: #Ensures line exists, makes it idempotent
         path: /etc/exports
-        line: "{{ nfs_export_path }} {{ nfs_client_ip }}(rw,sync,no_subtree_check)"
+        line: "{{ nfs_export_path }} {{ nfs_client_net }}(rw,sync,no_subtree_check)"
         create: true 
       notify: Re-export shares #When changes happen in "etc/exports", "re-export shares" gets triggered
 
@@ -66,7 +66,7 @@
       changed_when: false # never mark this task as changed -> report ok instead
       failed_when: false # task not fail
 
-    - name: Open NFS in firewalld # To allow NFS, otherwise firewall will block it. 2049 DCP port
+    - name: Open NFS in firewalld # To allow NFS, otherwise firewall will block it. 2049 TCP port
       ansible.posix.firewalld:
         service: nfs 
         permanent: true

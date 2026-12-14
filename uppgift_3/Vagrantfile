@@ -11,23 +11,21 @@ Vagrant.configure("2") do | config|
 
     config.vm.synced_folder ".", "/vagrant", disabled: true #Man kan ha en syncad folder, vi väljer bort den
 
-    #Hur många VMs?
-    #Här, en server, en klient
+    #En paragraf per VM. Här: en server, två klienter
 
-    config.vm.define "linux2-nfs-server-iac" do |s| #Vi kan referera till den med "s". iac=infrastructure as code
-        s.vm.hostname = "linux2-nfs-server-iac" #ger ett namn
-        s.vm.network "private_network", ip: "192.168.56.10" #skapar nätverk. 56 vanligt för privata nätverk.
-        #s.vm.provider "virtualbox" do |vb| #Använder oss av VirtualBox för att göra konfigurering
-            #vb.customize ["modifyvm", :id, "--nictype2", "virtio"] #nic=Network Interface Card. T.ex, en ethernetport. "Virtio"=använder VirtualBox "virtuella" nätverk = snabbare performance
-       # end
+    config.vm.define "fildelare-nfs-server" do |s| #Vi kan referera till den med "s". iac=infrastructure as code
+        s.vm.hostname = "fildelare-nfs-server" #ger ett namn
+        s.vm.network "private_network", ip: "192.168.56.90" #skapar nätverk. 56 vanligt för privata nätverk.
     end
     
-    config.vm.define "linux2-nfs-client-iac" do |s| #Ändrat namn
-        s.vm.hostname = "linux2-nfs-client-iac" 
-        s.vm.network "private_network", ip: "192.168.56.50"  #Ändrat sista siffran
-        #s.vm.provider "virtualbox" do |vb| 
-            #vb.customize ["modifyvm", :id, "--nictype2", "virtio"] 
-        #end
+    config.vm.define "fildelare-client-1" do |s| #Ändrat namn
+        s.vm.hostname = "fildelare-client-1" 
+        s.vm.network "private_network", ip: "192.168.56.91"  #Note: sista siffran ändrad till unik IP-adress
+    end
+    
+    config.vm.define "fildelare-client-2" do |s| 
+        s.vm.hostname = "fildelare-client-2" 
+        s.vm.network "private_network", ip: "192.168.56.92" 
     end
 
 end #alla "do" behöver avslutas
