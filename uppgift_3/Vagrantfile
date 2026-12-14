@@ -1,0 +1,33 @@
+Vagrant.configure("2") do | config|
+    #Vart ska VM:en hämtas från:
+    config.vm.box = "oraclelinux/10"
+    config.vm.box_url = "https://oracle.github.io/vagrant-projects/boxes/oraclelinux/10.json"
+
+    #Hur stark ska min VM vara:
+    config.vm.provider "virtualbox" do |vb|
+        vb.memory = 1024
+        vb.cpus = 1
+    end #end avslutar do
+
+    config.vm.synced_folder ".", "/vagrant", disabled: true #Man kan ha en syncad folder, vi väljer bort den
+
+    #Hur många VMs?
+    #Här, en server, en klient
+
+    config.vm.define "linux2-nfs-server-iac" do |s| #Vi kan referera till den med "s". iac=infrastructure as code
+        s.vm.hostname = "linux2-nfs-server-iac" #ger ett namn
+        s.vm.network "private_network", ip: "192.168.56.10" #skapar nätverk. 56 vanligt för privata nätverk.
+        #s.vm.provider "virtualbox" do |vb| #Använder oss av VirtualBox för att göra konfigurering
+            #vb.customize ["modifyvm", :id, "--nictype2", "virtio"] #nic=Network Interface Card. T.ex, en ethernetport. "Virtio"=använder VirtualBox "virtuella" nätverk = snabbare performance
+       # end
+    end
+    
+    config.vm.define "linux2-nfs-client-iac" do |s| #Ändrat namn
+        s.vm.hostname = "linux2-nfs-client-iac" 
+        s.vm.network "private_network", ip: "192.168.56.50"  #Ändrat sista siffran
+        #s.vm.provider "virtualbox" do |vb| 
+            #vb.customize ["modifyvm", :id, "--nictype2", "virtio"] 
+        #end
+    end
+
+end #alla "do" behöver avslutas
