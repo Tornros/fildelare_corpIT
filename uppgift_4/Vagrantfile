@@ -1,0 +1,31 @@
+Vagrant.configure("2") do | config|
+    #Vart ska VM:en hämtas från:
+    config.vm.box = "oraclelinux/10"
+    config.vm.box_url = "https://oracle.github.io/vagrant-projects/boxes/oraclelinux/10.json"
+
+    #Hur stark ska min VM vara:
+    config.vm.provider "virtualbox" do |vb|
+        vb.memory = 1024
+        vb.cpus = 1
+    end #end avslutar do
+
+    config.vm.synced_folder ".", "/vagrant", disabled: true #Man kan ha en syncad folder, vi väljer bort den
+
+    #En paragraf per VM. Här: en server, två klienter
+
+    config.vm.define "fildelare-nfs-server" do |s| #Vi kan referera till den med "s". iac=infrastructure as code
+        s.vm.hostname = "fildelare-nfs-server" #ger ett namn
+        s.vm.network "private_network", ip: "192.168.56.90" #skapar nätverk. 56 vanligt för privata nätverk.
+    end
+    
+    config.vm.define "fildelare-client-1" do |s| #Ändrat namn
+        s.vm.hostname = "fildelare-client-1" 
+        s.vm.network "private_network", ip: "192.168.56.91"  #Note: sista siffran ändrad till unik IP-adress
+    end
+    
+    config.vm.define "fildelare-client-2" do |s| 
+        s.vm.hostname = "fildelare-client-2" 
+        s.vm.network "private_network", ip: "192.168.56.92" 
+    end
+
+end #alla "do" behöver avslutas
