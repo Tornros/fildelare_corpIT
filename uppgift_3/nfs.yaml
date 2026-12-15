@@ -78,7 +78,6 @@
     - name: Re-export shares
       ansible.builtin.command: exportfs -ra 
 
-
 - name: Configure NFS client
   hosts: nfs_client
   become: true
@@ -114,5 +113,5 @@
         append: true
 
   
-# All different tasks that will be run for our machine
+# All different tasks that will be run on our machine
 # Will look at .ini file for references like "nfs_export path"

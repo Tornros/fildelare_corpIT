@@ -7,3 +7,9 @@ Uppgift 1 innebär att installera en NFS-server samt ge två klienter tillgång 
 ## Uppgift 2
 
 Reflektioner
+
+## Uppgift 3
+
+För labben valde jag att skriva ```nfs_client_net=192.168.56.0/24``` i ```inventory.ini``` för att underlätta arbetet. I en verklig arbetsmiljö skulle detta antagligen begränsas till hela IP-adresser, ur en säkerhetssynpunkt. 
+
+## Uppgift 4
