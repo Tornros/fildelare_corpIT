@@ -5,7 +5,7 @@ DBAD26
 Länk till [videogenomgång](https://youtu.be/TtJw2Vetiho)
 
 ## Inledning
-Syftete med denna labb är att skapa och konfigurera en NFS-server samt dess klienter med olika arbetsmetoder.
+Syftet med denna labb är att skapa och konfigurera en NFS-server samt dess klienter med olika arbetsmetoder.
 ##### Uppgift 1: NFS-server och Linuxklienter
 ##### Uppgift 2: Spinna VM:ar med Vagrant
 ##### Uppgift 3: NFS-server med Ansible
@@ -14,7 +14,6 @@ Syftete med denna labb är att skapa och konfigurera en NFS-server samt dess kli
 ## Struktur
 I detta repo finner du 4 mappar, varje mapp tillhör respektive uppgift. I mapparna finns detaljerad dokumentation; ```uppgift_x.md``` samt dess relevanta filer.
 
-### Uppgifterna
 ## Uppgift 1:
 Tre VM:ar klonades från tidigare använt VM och begränsades till dess mest basala form, då dessa endast kördes headless utan GUI. Respektive VM konfigurerades så att det går att SSH:a in i maskinen. Varje maskin krymptes även, då dessa tog stor plats på hostdatorn, samt fick nya användarnamn tilldelade sig. 
 
