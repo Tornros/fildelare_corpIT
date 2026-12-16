@@ -24,7 +24,7 @@ cp .vagrant/machines/fildelare-client-1/virtualbox/private_key ~/.ssh/nfs_client
 cp .vagrant/machines/fildelare-client-2/virtualbox/private_key ~/.ssh/nfs_client_2_ey
 chmod 600 ~/.ssh/nfs_server_key ~/.ssh/nfs_client_1_key ~/.ssh/nfs_client_2_key
 ```
-### Playbook
+### 2.2 Playbook
 Vi kör återigen ```ansible-playbook -i inventory.ini nfs.yaml``` och får nedan resultat efter slutförd konfiguration. 
 
 ![setup1](/uppgift_4/images/setup1.png)
@@ -102,4 +102,4 @@ Vi kan även skapa en fil i Linuxservern, vilken dyker upp i vår hostdator.
 ![server_showcase3](/uppgift_4/images/server_showcase3.png)
 
 ## 4. Sammanfattning
-Sammanfattat, vi har likt uppgift 3 spinnat upp VM:ar och konfigurerat en NFS-server med flera klienter. För att kunnde dela servern till en Windowsmaskin krävs vidare konfiguration, vilket här gjordes med Samba. Efter konfiguration kan filer skapas och delas med både Windowsmaskiner och Linuxmaskiner. 
+Sammanfattat, vi har likt uppgift 3 spunnit upp VM:ar och konfigurerat en NFS-server med flera klienter. För att kunna dela servern till en Windowsmaskin krävs vidare konfiguration, vilket här gjordes med Samba. Efter konfiguration kan filer skapas och delas med både Windowsmaskiner och Linuxmaskiner.

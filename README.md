@@ -2,6 +2,8 @@
 Nike Törnros
 DBAD26
 
+Länk till [videogenomgång](https://youtu.be/TtJw2Vetiho)
+
 ## Inledning
 Syftete med denna labb är att skapa och konfigurera en NFS-server samt dess klienter med olika arbetsmetoder.
 ##### Uppgift 1: NFS-server och Linuxklienter
@@ -10,7 +12,7 @@ Syftete med denna labb är att skapa och konfigurera en NFS-server samt dess kli
 ##### Uppgift 4: Fildelning Linux <--> Windows
 
 ## Struktur
-I detta repo finner du 4 mappar, varje mapp tillhör respektive uppgift. I mapparna finns detaljer dokumentation; ```uppgift_x.md``` samt dess relevanta filer.
+I detta repo finner du 4 mappar, varje mapp tillhör respektive uppgift. I mapparna finns detaljerad dokumentation; ```uppgift_x.md``` samt dess relevanta filer.
 
 ### Uppgifterna
 ## Uppgift 1:

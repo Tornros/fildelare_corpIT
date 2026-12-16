@@ -54,7 +54,7 @@ Starten för hela vår konfiguration. 2 = versionen vi använder.
 config.vm.box = "oraclelinux/10"
 config.vm.box_url = "https://oracle.github.io/vagrant-projects/boxes/oraclelinux/10.json"
 ```
-En box är en färdig "mall" av ett OS. Här definerar `config.vm.box = "..."` vilken box vi vill använda, Oracle Linux 10. 
+En box är en färdig "mall" av ett OS. Här definierar `config.vm.box = "..."` vilken box vi vill använda, Oracle Linux 10. 
 `config.vm.box_url = "..."` säger till Vagrant varifrån boxen hämtas.
 
 ### 1.3 Resurser
